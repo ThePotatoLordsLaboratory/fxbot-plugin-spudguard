@@ -6,7 +6,7 @@ This optional plugin connects [SpudGuard](https://github.com/ThePotatoLordsLabor
 
 ## Install in fxbot
 
-- **From fxbot `0.16.0` Browse (Listed):** Once listed, open **Plugins** → **Browse** and add **SpudGuard** under **Listed**.
+- **From fxbot `0.16.0+` Browse (Listed):** Open **Plugins** → **Browse** and add **SpudGuard** under **Listed**.
 - **From GitHub directly (`0.15.0+`):** Open **Plugins** → **Browse**, turn on **Show unlisted plugins**, enter `ThePotatoLordsLaboratory/fxbot-plugin-spudguard` under **From GitHub**, choose **Look**, review the code, and choose **Add**.
 
 ## Try it without a fleet
@@ -22,7 +22,7 @@ cargo build --release --offline --locked
 ./target/release/spudguard-fxbot --demo playbooks
 ```
 
-Install the executable at an allowed location below, or use the door. Add `ThePotatoLordsLaboratory/fxbot-plugin-spudguard` in **Plugins** (or **SpudGuard** from **Plugins** → **Browse** once listed in fxbot `0.16.0`) and set `demo` to `true`. The CLI also accepts `SPUDGUARD_DEMO=1`. Demo never reads live sources, queues a real pull or wakes a bot. Its case data and inspection receipts are made up. To try the three guarded tools in fxbot, use advisory mode and Permissions even for a demo.
+Install the executable at an allowed location below, or use the door. Add **SpudGuard** from **Plugins** → **Browse** under **Listed** in fxbot `0.16.0+` (or `ThePotatoLordsLaboratory/fxbot-plugin-spudguard` under **From GitHub** in `0.15.0+`) and set `demo` to `true`. The CLI also accepts `SPUDGUARD_DEMO=1`. Demo never reads live sources, queues a real pull or wakes a bot. Its case data and inspection receipts are made up. To try the three guarded tools in fxbot, use advisory mode and Permissions even for a demo.
 
 ## Safety and settings
 
