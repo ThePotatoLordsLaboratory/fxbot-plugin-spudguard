@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Manifest, Clippy and Rust tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Verify plugin manifest and text-only files
+        run: |
+          python3 -I -B - <<'PY'
+          import json, pathlib
+          root = pathlib.Path(".")
+          manifest = json.loads((root / "plugin.json").read_text(encoding="utf-8"))
+          assert manifest["name"] == "spudguard", manifest["name"]
+          ext = manifest["extensions"]["sh.fxbot"]
+          for key in ("server", "page", "css", "migrations"):
+              target = (root / ext[key]).resolve()
+              assert target.exists(), f"missing {key}: {ext[key]}"
+          assert (root / "skills/spudguard/SKILL.md").is_file()
+          for p in root.rglob("*"):
+              if ".git" in p.parts or not p.is_file():
+                  continue
+              p.read_bytes().decode("utf-8")
+          print("manifest and UTF-8 text-only checks passed")
+          PY
+
+      - name: Check whitespace hygiene
+        run: git diff --check $(git hash-object -t tree /dev/null) HEAD
+
+      - name: Install Rust
+        run: rustup toolchain install stable --profile minimal --no-self-update --component clippy
+
+      - name: Clippy
+        working-directory: rust
+        run: cargo +stable clippy --all-targets --locked --offline -- -D warnings
+
+      - name: Test
+        working-directory: rust
+        run: cargo +stable test --locked --offline
