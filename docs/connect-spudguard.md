@@ -15,7 +15,7 @@ Use the [SpudGuard plugin](../README.md) to check a fleet in fxbot. Start with a
    ```
 
 2. Install the built `spudguard-fxbot` executable at `/usr/local/bin/spudguard-fxbot` where fxbot runs. If fxbot runs in a container, you can instead run the [private door](#use-a-private-door) on the host with `--demo`.
-3. In fxbot, open **Plugins** and add `ThePotatoLordsLaboratory/fxbot-plugin-spudguard` (or **SpudGuard** from **Plugins** → **Browse** once listed in fxbot `0.16.0`). Choose which bots should use it. In its settings, set `demo` to `true` and keep `mode` on `read-only`.
+3. In fxbot, open **Plugins** → **Browse** and add **SpudGuard** (or turn on **Show unlisted plugins** and look up `ThePotatoLordsLaboratory/fxbot-plugin-spudguard` under **From GitHub**). Choose which bots should use it. In its settings, set `demo` to `true` and keep `mode` on `read-only`.
 4. Open **SpudGuard** in the sidebar. Check for the demo label and open a case. In a bot's own chat, ask “What needs attention? Explain the first case and tell me which sensors have recording gaps.”
 
 ## Read a live console

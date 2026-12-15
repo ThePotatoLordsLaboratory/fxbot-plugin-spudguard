@@ -6,8 +6,8 @@ This optional plugin connects [SpudGuard](https://github.com/ThePotatoLordsLabor
 
 ## Install in fxbot
 
-- **From GitHub now:** In fxbot, open **Plugins** and add `ThePotatoLordsLaboratory/fxbot-plugin-spudguard`.
-- **From the fxbot registry (`0.16.0`):** Once fxbot `0.16.0` ships its external plugin registry, install **SpudGuard** from **Plugins** → **Browse**.
+- **From fxbot `0.16.0` Browse (Listed):** Once listed, open **Plugins** → **Browse** and add **SpudGuard** under **Listed**.
+- **From GitHub directly (`0.15.0+`):** Open **Plugins** → **Browse**, turn on **Show unlisted plugins**, enter `ThePotatoLordsLaboratory/fxbot-plugin-spudguard` under **From GitHub**, choose **Look**, review the code, and choose **Add**.
 
 ## Try it without a fleet
 
